@@ -25,6 +25,22 @@ export const Rank = {
 
 export type Rank = typeof Rank[keyof typeof Rank];
 
+const RANK_VALUES: Record<Rank, number> = {
+    [Rank.Two]: 2,
+    [Rank.Three]: 3,
+    [Rank.Four]: 4,
+    [Rank.Five]: 5,
+    [Rank.Six]: 6,
+    [Rank.Seven]: 7,
+    [Rank.Eight]: 8,
+    [Rank.Nine]: 9,
+    [Rank.Ten]: 10,
+    [Rank.Jack]: 11,
+    [Rank.Queen]: 12,
+    [Rank.King]: 13,
+    [Rank.Ace]: 14
+};
+
 export class Card {
     public readonly rank: Rank;
     public readonly suit: Suit;
@@ -39,21 +55,6 @@ export class Card {
     }
 
     get value(): number {
-        const values: Record<Rank, number> = {
-            [Rank.Two]: 2,
-            [Rank.Three]: 3,
-            [Rank.Four]: 4,
-            [Rank.Five]: 5,
-            [Rank.Six]: 6,
-            [Rank.Seven]: 7,
-            [Rank.Eight]: 8,
-            [Rank.Nine]: 9,
-            [Rank.Ten]: 10,
-            [Rank.Jack]: 11,
-            [Rank.Queen]: 12,
-            [Rank.King]: 13,
-            [Rank.Ace]: 14
-        };
-        return values[this.rank];
+        return RANK_VALUES[this.rank];
     }
 }
