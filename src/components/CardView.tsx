@@ -6,20 +6,20 @@ interface CardViewProps {
     className?: string;
 }
 
+// Map suit to icon name or character
+const getSuitIcon = (s: string) => {
+    switch (s) {
+        case Suit.Hearts: return "♥";
+        case Suit.Diamonds: return "♦";
+        case Suit.Clubs: return "♣";
+        case Suit.Spades: return "♠";
+        default: return "?";
+    }
+};
+
 const CardView: React.FC<CardViewProps> = ({ card, className }) => {
     const isRed = card.suit === Suit.Hearts || card.suit === Suit.Diamonds;
     const colorClass = isRed ? "text-red-600" : "text-slate-900";
-
-    // Map suit to icon name or character
-    const getSuitIcon = (s: string) => {
-        switch (s) {
-            case Suit.Hearts: return "♥";
-            case Suit.Diamonds: return "♦";
-            case Suit.Clubs: return "♣";
-            case Suit.Spades: return "♠";
-            default: return "?";
-        }
-    };
 
     return (
         <div className={`w-12 h-16 bg-white rounded shadow-lg flex flex-col items-center justify-center border border-slate-300 relative card-shadow ${className || ''}`}>
@@ -33,4 +33,4 @@ const CardView: React.FC<CardViewProps> = ({ card, className }) => {
     );
 };
 
-export default CardView;
+export default React.memo(CardView);
