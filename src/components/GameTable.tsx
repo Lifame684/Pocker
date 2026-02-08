@@ -55,9 +55,9 @@ const GameTable: React.FC = () => {
     };
 
     return (
-        <div className="bg-background-dark font-display text-white h-screen overflow-hidden flex flex-col select-none">
+        <div className="bg-background-dark font-display text-white h-[100dvh] overflow-hidden flex flex-col select-none relative">
             {/* Header */}
-            <header className="flex items-center justify-between px-4 py-3 z-30 bg-[#111318]/95 backdrop-blur-md border-b border-slate-800 shrink-0">
+            <header className="flex items-center justify-between px-4 py-3 z-30 bg-[#111318]/95 backdrop-blur-md border-b border-slate-800 shrink-0 absolute top-0 left-0 right-0">
                 <div className="flex flex-col">
                     <h2 className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Level 12</h2>
                     <p className="text-xs font-mono text-primary font-bold">1k/2k • Ante 200</p>
@@ -81,9 +81,9 @@ const GameTable: React.FC = () => {
             </header>
 
             {/* Main Table Area */}
-            <main className="flex-1 relative flex items-center justify-center w-full overflow-hidden bg-[#070a0f]">
-                <div className="relative w-[92%] max-w-lg aspect-[0.8/1] bg-[radial-gradient(circle_at_center,_#242f3f_0%,_#151b26_100%)] rounded-[120px] border-[8px] border-[#2a323d] shadow-[0_0_100px_rgba(0,0,0,0.8)] flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-[112px] opacity-10 bg-[url('https://www.transparenttextures.com/patterns/felt.png')] pointer-events-none"></div>
+            <main className="flex-1 relative flex items-center justify-center w-full overflow-hidden bg-[#070a0f] pt-16 pb-32">
+                <div className="relative w-[95%] max-w-md aspect-[0.65/1] bg-[radial-gradient(circle_at_center,_#242f3f_0%,_#151b26_100%)] rounded-[100px] border-[6px] border-[#2a323d] shadow-[0_0_80px_rgba(0,0,0,0.8)] flex items-center justify-center scale-95 sm:scale-100">
+                    <div className="absolute inset-0 rounded-[92px] opacity-10 bg-[url('https://www.transparenttextures.com/patterns/felt.png')] pointer-events-none"></div>
 
                     {/* Community Cards */}
                     <div className="flex flex-col items-center gap-4 z-10">
@@ -163,7 +163,7 @@ const GameTable: React.FC = () => {
             </main>
 
             {/* Footer / Controls */}
-            <footer className="bg-[#111318]/95 backdrop-blur-xl border-t border-slate-800 p-4 pb-8 z-40 shrink-0">
+            <footer className="bg-[#111318]/95 backdrop-blur-xl border-t border-slate-800 p-4 pb-safe-bottom z-40 shrink-0 absolute bottom-0 left-0 right-0">
                 <div className="flex items-center gap-3 mb-4 max-w-lg mx-auto bg-slate-900/50 p-2 rounded-xl border border-slate-800">
                     <div className="flex-1 px-2">
                         <input className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" defaultValue="40" />
