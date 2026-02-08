@@ -18,9 +18,24 @@ export class Deck {
 
     shuffle(): void {
         for (let i = this.cards.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
+            const j = this.getRandomInt(i + 1);
             [this.cards[i], this.cards[j]] = [this.cards[j], this.cards[i]];
         }
+    }
+
+    private getRandomInt(max: number): number {
+        // Rejection sampling to avoid modulo bias
+        const array = new Uint32Array(1);
+        let randomValue: number;
+        const range = 4294967296; // 2^32
+        const limit = range - (range % max);
+
+        do {
+            crypto.getRandomValues(array);
+            randomValue = array[0];
+        } while (randomValue >= limit);
+
+        return randomValue % max;
     }
 
     deal(): Card | undefined {
