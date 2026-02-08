@@ -33,7 +33,7 @@ const GameTable: React.FC = () => {
         deck.deal();
         const r = deck.deal()!;
 
-        setCommunityCards([f1, f2, f3]);
+        setCommunityCards([f1, f2, f3, t, r]);
 
         // Evaluate based on 7 cards (Hero + Board)
         const evalResult = HandEvaluator.evaluate([h1, h2, f1, f2, f3, t, r]);
