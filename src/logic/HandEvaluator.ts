@@ -27,7 +27,10 @@ export class HandEvaluator {
             throw new Error("Need at least 5 cards to evaluate");
         }
 
-        const combinations = this.getCombinations(cards, 5);
+        // Sort input cards by value descending once
+        const sortedInput = [...cards].sort((a, b) => b.value - a.value);
+
+        const combinations = this.getCombinations(sortedInput, 5);
         let bestHand: HandResult | null = null;
 
         for (const combo of combinations) {
@@ -61,8 +64,8 @@ export class HandEvaluator {
     }
 
     private static evaluate5(cards: Card[]): HandResult {
-        // Sort by value descending
-        const sorted = [...cards].sort((a, b) => b.value - a.value);
+        // Assume cards are already sorted descending by value
+        const sorted = cards;
 
         const isFlush = sorted.every(c => c.suit === sorted[0].suit);
 
