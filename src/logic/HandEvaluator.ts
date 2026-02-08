@@ -43,6 +43,12 @@ export class HandEvaluator {
         return bestHand!;
     }
 
+    public static compare(a: HandResult, b: HandResult): number {
+        if (a.rank > b.rank) return 1;
+        if (a.rank < b.rank) return -1;
+        return this.compareHands(a, b);
+    }
+
     private static getCombinations(cards: Card[], k: number): Card[][] {
         const result: Card[][] = [];
         const f = (start: number, current: Card[]) => {
